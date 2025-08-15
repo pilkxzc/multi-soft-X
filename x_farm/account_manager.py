@@ -6,7 +6,7 @@ import json
 import os
 import random
 from typing import List, Dict, Optional
-from x_api import XAPIClient
+from x_api import XApi
 
 class AccountManager:
     """Менеджер для управління множинними акаунтами"""
@@ -14,7 +14,7 @@ class AccountManager:
     def __init__(self, accounts_dir: str = "accounts"):
         self.accounts_dir = accounts_dir
         self.accounts: List[Dict] = []
-        self.clients: List[XAPIClient] = []
+        self.clients: List[XApi] = []
         self.load_accounts()
     
     def load_accounts(self):
@@ -80,7 +80,7 @@ class AccountManager:
         for account in self.accounts:
             if account.get('settings', {}).get('active', True):
                 try:
-                    client = XAPIClient(account)
+                    client = XApi(account)
                     if client.test_connection():
                         self.clients.append(client)
                         print(f"✅ Клієнт готовий: {account.get('name', 'Unknown')}")
@@ -93,17 +93,17 @@ class AccountManager:
         
         print(f"🚀 Готових клієнтів: {len(self.clients)}")
     
-    def get_random_client(self) -> Optional[XAPIClient]:
+    def get_random_client(self) -> Optional[XApi]:
         """Отримати випадковий клієнт"""
         if self.clients:
             return random.choice(self.clients)
         return None
     
-    def get_all_clients(self) -> List[XAPIClient]:
+    def get_all_clients(self) -> List[XApi]:
         """Отримати всі клієнти"""
         return self.clients
     
-    def get_client_by_name(self, name: str) -> Optional[XAPIClient]:
+    def get_client_by_name(self, name: str) -> Optional[XApi]:
         """Отримати клієнт за іменем"""
         for i, account in enumerate(self.accounts):
             if account.get('name') == name and i < len(self.clients):
@@ -141,7 +141,7 @@ class AccountManager:
             print(f"\n🔍 Тестування: {name}")
             
             try:
-                client = XAPIClient(account)
+                client = XApi(account)
                 if client.test_connection():
                     print(f"✅ {name}: Працює")
                     working_count += 1

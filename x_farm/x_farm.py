@@ -10,7 +10,7 @@ import threading
 from datetime import datetime, timedelta
 from typing import List, Dict, Optional
 from account_manager import AccountManager
-from x_api import XAPIClient
+from x_api import XApi
 import logging
 
 # Налаштування логування

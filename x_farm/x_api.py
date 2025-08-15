@@ -56,18 +56,11 @@ class XApi:
         self.session = requests.Session()
         self.setup_session()
         
-        # GraphQL Query IDs для різних дій
+                # GraphQL Query IDs (оновлені автоматично)
         self.query_ids = {
-            'like': 'lI07N6Otwv1PhnEgXILM7A',
-            'unlike': 'ZYKSe-w7KEslx3JhSIk5LA', 
-            'retweet': 'ojPdsZsimiJrUGLR1sjUtA',
-            'unretweet': 'iQtK4dl5hBmXewYZuEOKVw',
-            'follow': 'sE-r5oiB2WDBSjQGp2t6YQ',
-            'unfollow': 'ZYKSe-w7KEslx3JhSIk5LA',
             'create_tweet': 'mGOM24dT4fPg08ByvrpP2A',
-            'tweet_detail': 'VWxGj2Z6gvXGWVKX30k4Gg',
             'user_tweets': 'V7H0Ap3_Hh2FyS75OCDO3Q',
-            'search_timeline': 'gkjsKepM6gl_HmFWoWKfgg'
+            'search_timeline': 'gkjsKepM6gl_HmFWoWKfgg',
         }
         
     def setup_session(self):
@@ -387,8 +380,13 @@ class XApi:
             print(f"❌ Помилка публікації: {text[:50]}...")
             return False
     
-    def get_tweet_details(self, tweet_id: str) -> Optional[Dict]:
+    def get_tweet_details(self, tweet_input: str) -> Optional[Dict]:
         """Отримати деталі твіту"""
+        tweet_id = extract_tweet_id(tweet_input)
+        if not tweet_id:
+            print(f"❌ Невірний формат твіта: {tweet_input}")
+            return None
+            
         variables = {
             "focalTweetId": tweet_id,
             "with_rux_injections": False,

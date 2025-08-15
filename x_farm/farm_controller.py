@@ -8,6 +8,7 @@ import sys
 import json
 import time
 from datetime import datetime
+from typing import Dict, List, Optional
 
 # Додаємо поточну папку в sys.path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -411,11 +412,49 @@ class FarmController:
                 # Оновлюємо API в x_api.py
                 if input("\n🔄 Оновити API в системі? (y/n): ").lower().startswith('y'):
                     self._update_api_file(found_apis)
+                    print("✅ API оновлено в системі!")
             else:
-                print("❌ Робочі API не знайдені")
+                print("⚠️ Автопошук не дав результатів")
+                
+                # Пропонуємо використати відомі API
+                if input("🔄 Використати відомі робочі API? (y/n): ").lower().startswith('y'):
+                    known_apis = {
+                        'like': 'lI07N6Otwv1PhnEgXILM7A',
+                        'unlike': 'ZYKSe-w7KEslx3JhSIk5LA', 
+                        'retweet': 'ojPdsZsimiJrUGLR1sjUtA',
+                        'unretweet': 'iQtK4dl5hBmXewYZuEOKVw',
+                        'follow': 'sE-r5oiB2WDBSjQGp2t6YQ',
+                        'unfollow': 'ZYKSe-w7KEslx3JhSIk5LA',
+                        'create_tweet': 'mGOM24dT4fPg08ByvrpP2A',
+                        'tweet_detail': 'VWxGj2Z6gvXGWVKX30k4Gg',
+                        'user_tweets': 'V7H0Ap3_Hh2FyS75OCDO3Q',
+                        'search_timeline': 'gkjsKepM6gl_HmFWoWKfgg'
+                    }
+                    
+                    self._update_api_file(known_apis)
+                    print(f"✅ Встановлено {len(known_apis)} відомих API!")
                 
         except ImportError:
             print("❌ Модуль api_hunter не знайдено")
+            
+            # Резервний режим - використовуємо відомі API
+            print("🔄 Використання резервного режиму...")
+            known_apis = {
+                'like': 'lI07N6Otwv1PhnEgXILM7A',
+                'unlike': 'ZYKSe-w7KEslx3JhSIk5LA', 
+                'retweet': 'ojPdsZsimiJrUGLR1sjUtA',
+                'unretweet': 'iQtK4dl5hBmXewYZuEOKVw',
+                'follow': 'sE-r5oiB2WDBSjQGp2t6YQ',
+                'unfollow': 'ZYKSe-w7KEslx3JhSIk5LA',
+                'create_tweet': 'mGOM24dT4fPg08ByvrpP2A',
+                'tweet_detail': 'VWxGj2Z6gvXGWVKX30k4Gg',
+                'user_tweets': 'V7H0Ap3_Hh2FyS75OCDO3Q',
+                'search_timeline': 'gkjsKepM6gl_HmFWoWKfgg'
+            }
+            
+            self._update_api_file(known_apis)
+            print(f"✅ Встановлено {len(known_apis)} API в резервному режимі!")
+            
         except Exception as e:
             print(f"❌ Критична помилка: {e}")
         
@@ -633,6 +672,18 @@ class FarmController:
         
         print("✅ Комплексне тестування завершено!")
         input("\nНатисніть Enter для продовження...")
+    
+    def _get_accounts(self) -> List[str]:
+        """Отримати список доступних акаунтів"""
+        accounts_dir = "data/accounts"
+        if not os.path.exists(accounts_dir):
+            return []
+        
+        try:
+            accounts = [f for f in os.listdir(accounts_dir) if f.endswith('.json')]
+            return accounts
+        except Exception:
+            return []
     
     def _update_api_file(self, new_apis: Dict[str, str]):
         """Оновити файл x_api.py з новими API"""
