@@ -1,0 +1,102 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Project specific
+data/
+logs/
+downloads/
+browser_data/
+sessions/
+backups/
+
+# Sensitive files
+*.key
+*.pem
+*.p12
+*.pfx
+config/accounts.json
+config/secrets.json
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Cache
+.cache/
+.pytest_cache/
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/
+
+# Media files
+assets/avatars/*
+assets/banners/*
+assets/content_images/*
+!assets/avatars/.gitkeep
+!assets/banners/.gitkeep
+!assets/content_images/.gitkeep
+
+# Selenium
+chromedriver*
+geckodriver*
+*.log
+
+# Proxy lists
+proxies.txt
+proxy_list.txt
+
+# AI models
+models/
+*.model
+*.pkl

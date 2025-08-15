@@ -1,0 +1,27 @@
+{
+  "rate_limits": {
+    "follows_per_hour": 25,
+    "likes_per_hour": 100,
+    "retweets_per_hour": 50,
+    "comments_per_hour": 25,
+    "posts_per_day": 10,
+    "actions_per_minute": 5
+  },
+  "detection_avoidance": {
+    "random_delays": true,
+    "human_behavior_simulation": true,
+    "browser_fingerprint_randomization": true,
+    "proxy_rotation": true,
+    "user_agent_rotation": true
+  },
+  "monitoring": {
+    "track_api_limits": true,
+    "monitor_account_health": true,
+    "alert_on_suspicious_activity": true,
+    "auto_pause_on_errors": true
+  },
+  "_metadata": {
+    "last_updated": "2025-08-15T03:31:46.187541",
+    "version": "1.0"
+  }
+}

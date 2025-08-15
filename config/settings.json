@@ -1,0 +1,56 @@
+{
+  "mode": "conservative",
+  "daily_limits": {
+    "follows": 25,
+    "unfollows": 25,
+    "likes": 100,
+    "unlikes": 50,
+    "retweets": 50,
+    "comments": 25,
+    "posts": 10
+  },
+  "rate_limiting": {
+    "enabled": true,
+    "actions_per_hour": 100,
+    "actions_per_minute": 5,
+    "delay_between_actions": {
+      "min": 30,
+      "max": 120
+    }
+  },
+  "safety": {
+    "human_behavior": true,
+    "random_delays": true,
+    "proxy_rotation": true,
+    "user_agent_rotation": true,
+    "avoid_detection": true
+  },
+  "targeting": {
+    "competitor_followers": true,
+    "hashtag_users": true,
+    "trending_topics": false,
+    "location_based": false,
+    "language_filter": ["en", "uk"]
+  },
+  "content": {
+    "auto_generation": false,
+    "use_templates": true,
+    "include_hashtags": true,
+    "max_hashtags": 5,
+    "include_mentions": false
+  },
+  "notifications": {
+    "telegram": {
+      "enabled": false,
+      "events": ["errors", "milestones", "warnings"]
+    },
+    "email": {
+      "enabled": false,
+      "events": ["critical_errors"]
+    }
+  },
+  "_metadata": {
+    "last_updated": "2025-01-14T20:15:00Z",
+    "version": "1.0"
+  }
+}

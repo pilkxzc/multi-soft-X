@@ -1,0 +1,41 @@
+{
+  "targets": {
+    "tweet_ids": [],
+    "user_ids": [],
+    "search_queries": [
+      "#crypto",
+      "#bitcoin",
+      "#ethereum"
+    ]
+  },
+  "actions": {
+    "like_enabled": true,
+    "retweet_enabled": true,
+    "follow_enabled": true,
+    "view_enabled": true,
+    "comment_enabled": false
+  },
+  "limits": {
+    "likes_per_account_per_hour": 50,
+    "retweets_per_account_per_hour": 30,
+    "follows_per_account_per_hour": 20,
+    "views_per_account_per_hour": 100
+  },
+  "delays": {
+    "min_delay": 3,
+    "max_delay": 10,
+    "action_delay": 1,
+    "error_delay": 30
+  },
+  "safety": {
+    "min_delay_between_actions": 10,
+    "max_delay_between_actions": 25,
+    "rate_limit_pause": 1800
+  },
+  "farm_settings": {
+    "cycles_count": 5,
+    "cycle_delay": 600,
+    "actions_per_cycle": 3,
+    "max_tweets_per_search": 10
+  }
+}

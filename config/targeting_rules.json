@@ -1,0 +1,106 @@
+{
+  "follow_criteria": {
+    "min_followers": 100,
+    "max_followers": 10000,
+    "min_following": 50,
+    "max_following": 5000,
+    "min_tweets": 10,
+    "account_age_days": 30,
+    "verified_accounts": true,
+    "private_accounts": false,
+    "follower_following_ratio": {
+      "min": 0.1,
+      "max": 10.0
+    },
+    "activity_score": {
+      "min_tweets_per_month": 5,
+      "max_tweets_per_day": 50
+    }
+  },
+  "engagement_criteria": {
+    "min_likes": 1,
+    "max_likes": 1000,
+    "min_retweets": 0,
+    "max_retweets": 100,
+    "max_age_hours": 24,
+    "avoid_spam": true,
+    "avoid_nsfw": true,
+    "min_text_length": 10,
+    "max_text_length": 280,
+    "language_filter": ["uk", "en", "ru"]
+  },
+  "content_filters": {
+    "positive_keywords": [
+      "інновації", "технології", "розвиток", "успіх", "мотивація",
+      "бізнес", "стартап", "ідеї", "креатив", "навчання"
+    ],
+    "negative_keywords": [
+      "спам", "реклама", "купити", "продати", "дешево",
+      "швидко", "легко", "гроші", "заробіток", "пірамід"
+    ],
+    "spam_indicators": [
+      "follow back", "f4f", "followback", "взаємна підписка",
+      "підпишись", "лайк за лайк", "rt for rt"
+    ]
+  },
+  "blacklist": {
+    "keywords": [
+      "spam", "bot", "fake", "купити", "продам", "реклама",
+      "дешево", "швидко", "легко", "заробіток", "пірамід"
+    ],
+    "usernames": [
+      "spam_user", "fake_account", "bot_user"
+    ],
+    "domains": [
+      "spam-site.com", "fake-news.org"
+    ],
+    "hashtags": [
+      "#spam", "#fake", "#bot", "#купити", "#продам"
+    ]
+  },
+  "whitelist": {
+    "keywords": [
+      "технології", "інновації", "стартап", "бізнес", "освіта",
+      "розвиток", "мотивація", "успіх", "креатив", "дизайн"
+    ],
+    "hashtags": [
+      "#tech", "#innovation", "#startup", "#business", "#education",
+      "#development", "#motivation", "#success", "#creative", "#design"
+    ],
+    "verified_users": true,
+    "blue_checkmark": true
+  },
+  "targeting_strategies": {
+    "competitor_analysis": {
+      "enabled": true,
+      "competitors": [
+        "@competitor1",
+        "@competitor2",
+        "@competitor3"
+      ],
+      "analyze_followers": true,
+      "analyze_following": true,
+      "analyze_interactions": true
+    },
+    "hashtag_targeting": {
+      "enabled": true,
+      "primary_hashtags": [
+        "#tech", "#startup", "#innovation", "#business"
+      ],
+      "secondary_hashtags": [
+        "#entrepreneur", "#marketing", "#growth", "#success"
+      ],
+      "trending_hashtags": true
+    },
+    "location_targeting": {
+      "enabled": false,
+      "countries": ["UA", "US", "CA", "GB"],
+      "cities": ["Kyiv", "New York", "London", "Toronto"],
+      "timezone_preference": ["UTC+2", "UTC-5", "UTC+0", "UTC-5"]
+    }
+  },
+  "_metadata": {
+    "last_updated": "2025-01-14T20:15:00Z",
+    "version": "1.0"
+  }
+}

@@ -1,0 +1,37 @@
+🚨 РЕЗУЛЬТАТ ДІАГНОСТИКИ X COOKIE AUTHENTICATION
+
+==================== ПРОБЛЕМА ====================
+❌ ВСІ ендпоінти X повертають помилку 401: "Could not authenticate you"
+❌ Cookies НЕ ПРАЦЮЮТЬ з поточними значеннями
+
+==================== ПРИЧИНИ ====================
+1. 🕐 Cookies ЗАСТАРІЛІ (найбільш вірогідно)
+2. 🔑 Відсутні ДОДАТКОВІ необхідні cookies
+3. 🔐 Змінився ПАРОЛЬ аккаунта 
+4. 🚫 Аккаунт ЗАБЛОКОВАНИЙ або обмежений
+5. 🌍 Проблеми з МЕРЕЖЕЮ або IP
+
+==================== ЩО РОБИТИ ====================
+🔄 НЕГАЙНО: Отримайте НОВІ cookies:
+
+1. Перейдіть на https://x.com у браузері
+2. Увійдіть у свій аккаунт
+3. F12 → Application → Cookies → https://x.com
+4. Скопіюйте НОВІ значення:
+   - ct0 
+   - auth_token
+5. Оновіть .env файл
+6. Запустіть: python test_cookies.py
+
+==================== ДОДАТКОВА ІНФОРМАЦІЯ ====================
+📋 Протестовані ендпоінти:
+• https://x.com/home - Connection Error
+• https://x.com/i/api/2/badge_count/badge_count.json - 401
+• https://api.x.com/1.1/account/verify_credentials.json - 401
+• https://x.com/i/api/1.1/account/settings.json - 401
+• https://x.com/settings/account - Connection Error
+
+🔍 Всі API ендпоінти повертають: 
+   {"errors":[{"code":32,"message":"Could not authenticate you."}]}
+
+📖 Детальна інструкція: TWITTER_COOKIE_SETUP.md

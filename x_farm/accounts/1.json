@@ -1,0 +1,18 @@
+{
+  "name": "1",
+  "auth_token": "Bearer 6161d44621b5a246848a5b5c4a548e13e00bea4e",
+  "ct0": "4332bd056a974023017c0167f1c49c1dc644b57ce03e93ad3cf42af169e21d920fc38dc0812693d9766a206b19e81fab7a75e48b7f255bf8b747178e5e82cf53ad74a84665f19650356d57bf2273c9b4",
+  "settings": {
+    "active": true,
+    "max_actions_per_hour": 30,
+    "delays": {
+      "min": 10,
+      "max": 30
+    }
+  },
+  "created": "2025-08-15T05:49:49.805762",
+  "proxy": {
+    "http": "178.208.178.149:53063:RQQ6C0VF:MZH4VXZU",
+    "https": "178.208.178.149:53063:RQQ6C0VF:MZH4VXZU"
+  }
+}
